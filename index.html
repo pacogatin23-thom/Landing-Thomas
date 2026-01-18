@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Thomas Agustin Urrutia — Lic. en Marketing + Web & Datos</title>
+  <meta name="description" content="Lic. en Marketing. Consultoría, Meta/Google Ads, landing pages, herramientas web (calculadoras), bases de datos SQL, JavaScript y Java." />
+
+  <style>
+    :root{
+      /* Paleta A — Dark Neon */
+      --bg:#0B1020;
+      --card:#111A33;
+      --text:#EAF0FF;
+      --muted:#AAB6E6;
+      --primary:#7C3AED;
+      --accent:#22D3EE;
+      --border:#243056;
+
+      --shadow: 0 18px 60px rgba(0,0,0,.35);
+      --radius: 18px;
+      --max: 1120px;
+
+      --glowPrimary: 0 0 22px rgba(124,58,237,.22), 0 0 44px rgba(124,58,237,.10);
+      --glowAccent:  0 0 22px rgba(34,211,238,.20), 0 0 44px rgba(34,211,238,.10);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      background:
+        radial-gradient(1000px 520px at 18% 0%, rgba(34,211,238,.18), transparent 60%),
+        radial-gradient(920px 460px at 82% 0%, rgba(124,58,237,.18), transparent 55%),
+        radial-gradient(900px 600px at 50% 100%, rgba(124,58,237,.10), transparent 55%),
+        var(--bg);
+      color: var(--text);
+    }
+
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:22px}
+
+    /* NAV */
+    .nav{
+      position:sticky; top:0; z-index:30;
+      background: rgba(11,16,32,.78);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(36,48,86,.6);
+    }
+    .navin{
+      display:flex; align-items:center; justify-content:space-between; gap:16px;
+      padding:14px 22px; max-width:var(--max); margin:0 auto;
+    }
+    .brand{display:flex; align-items:center; gap:12px; min-width: 260px;}
+    .dot{
+      width:10px;height:10px;border-radius:50%;
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      box-shadow: 0 0 16px rgba(34,211,238,.35);
+      flex: 0 0 auto;
+    }
+    .brandtxt{display:flex; flex-direction:column; line-height:1.05}
+    .brandtxt .name{
+      font-weight:900;
+      letter-spacing:.2px;
+      font-size:14px;
+      text-shadow: 0 0 14px rgba(234,240,255,.08);
+    }
+    .brandtxt .role{color: var(--muted); font-size:12px; margin-top:3px}
+
+    .links{display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:flex-end}
+    .pill{
+      padding:10px 12px;
+      border:1px solid rgba(36,48,86,.85);
+      border-radius:999px;
+      color:var(--muted);
+      background: rgba(17,26,51,.35);
+      transition: border-color .12s ease, transform .12s ease;
+    }
+    .pill:hover{border-color: rgba(34,211,238,.45); transform: translateY(-1px);}
+
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:12px 16px; border-radius:999px;
+      border:1px solid rgba(36,48,86,.9);
+      background: rgba(17,26,51,.65);
+      color:var(--text);
+      transition: transform .12s ease, box-shadow .12s ease, border-color .12s ease, filter .12s ease;
+      font-weight:800;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      border-color: rgba(34,211,238,.55);
+      box-shadow: 0 14px 40px rgba(0,0,0,.25), var(--glowAccent);
+      filter: brightness(1.03);
+    }
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(124,58,237,.92), rgba(34,211,238,.18));
+      border-color: rgba(124,58,237,.75);
+      box-shadow: 0 10px 30px rgba(0,0,0,.22), var(--glowPrimary);
+    }
+    .btn.primary:hover{
+      box-shadow: 0 16px 46px rgba(0,0,0,.25), var(--glowPrimary), var(--glowAccent);
+    }
+
+    /* HERO */
+    .hero{padding:46px 0 12px}
+    .grid{
+      display:grid; gap:18px;
+      grid-template-columns: 1.15fr .85fr;
+      align-items:stretch;
+    }
+    .card{
+      background: rgba(17,26,51,.72);
+      border: 1px solid rgba(36,48,86,.85);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .card.p{padding:26px}
+
+    h1{
+      margin:0 0 12px;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height:1.06;
+      letter-spacing: .2px;
+      text-shadow: 0 0 18px rgba(34,211,238,.12), 0 0 28px rgba(124,58,237,.10);
+    }
+    .sub{margin:0 0 18px; color:var(--muted); font-size: 16px; line-height:1.55}
+    .ctas{display:flex; gap:12px; flex-wrap:wrap; margin:18px 0 8px}
+    .mini{color:var(--muted); font-size:13px; margin-top:10px}
+    .tagrow{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+    .tag{
+      font-size:12px; color:var(--muted);
+      padding:8px 10px; border-radius:999px;
+      border:1px solid rgba(36,48,86,.75);
+      background: rgba(11,16,32,.20);
+    }
+
+    .photo{
+      display:flex; align-items:center; justify-content:center;
+      min-height: 260px;
+      background:
+        radial-gradient(360px 240px at 40% 30%, rgba(34,211,238,.22), transparent 60%),
+        radial-gradient(340px 240px at 70% 70%, rgba(124,58,237,.22), transparent 55%);
+      overflow:hidden;
+      position:relative;
+    }
+    .avatar{
+      width: 172px; height:172px; border-radius: 999px;
+      object-fit: cover;
+      border: 2px solid rgba(34,211,238,.55);
+      box-shadow: 0 0 0 8px rgba(124,58,237,.12), 0 18px 60px rgba(0,0,0,.35), var(--glowAccent);
+      background: rgba(11,16,32,.25);
+    }
+
+    section{padding:26px 0}
+    .sec-title{
+      font-size:18px;
+      margin:0 0 14px;
+      text-shadow: 0 0 14px rgba(34,211,238,.10);
+      letter-spacing:.15px;
+    }
+    .twocol{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+    .list{margin:0; padding-left:18px; color:var(--muted); line-height:1.7}
+    .muted{color:var(--muted)}
+    .k{font-weight:900; color: var(--text)}
+    .rows{display:grid; gap:16px; grid-template-columns:repeat(3,1fr)}
+    .item h3{margin:0 0 10px; font-size:16px; text-shadow: 0 0 14px rgba(124,58,237,.10);}
+    .item p{margin:0 0 10px; color:var(--muted); line-height:1.65}
+
+    .note{
+      border: 1px dashed rgba(34,211,238,.45);
+      background: rgba(34,211,238,.06);
+      border-radius: 14px;
+      padding: 14px 16px;
+      color: var(--muted);
+      line-height: 1.6;
+      box-shadow: 0 0 26px rgba(34,211,238,.06);
+    }
+
+    .timebox{
+      margin-top:12px;
+      padding:12px 14px;
+      border-radius:14px;
+      border:1px solid rgba(36,48,86,.85);
+      background: rgba(11,16,32,.25);
+      color: var(--muted);
+      line-height:1.55;
+    }
+    .timebox .label{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      font-weight:900;
+      color: var(--text);
+      margin-bottom:6px;
+      text-shadow: 0 0 14px rgba(34,211,238,.10);
+    }
+    .spark{
+      width:10px;height:10px;border-radius:50%;
+      background: linear-gradient(135deg, var(--accent), var(--primary));
+      box-shadow: 0 0 14px rgba(34,211,238,.28);
+      flex: 0 0 auto;
+    }
+
+    .footer{padding:26px 0 40px; color:var(--muted); font-size:13px; text-align:center}
+
+    @media (max-width: 900px){
+      .grid{grid-template-columns:1fr}
+      .rows{grid-template-columns:1fr}
+      .twocol{grid-template-columns:1fr}
+      .photo{min-height: 220px}
+      .navin{padding:12px 16px}
+      .wrap{padding:16px}
+      .brand{min-width:unset}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="nav">
+    <div class="navin">
+      <div class="brand">
+        <span class="dot"></span>
+        <div class="brandtxt">
+          <div class="name">Thomas Agustin Urrutia</div>
+          <div class="role">Lic. en Marketing</div>
+        </div>
+      </div>
+
+      <div class="links">
+        <a class="pill" href="#servicios">Servicios</a>
+        <a class="pill" href="#lo-que-hago">Qué puedo hacer</a>
+        <a class="pill" href="#sobre-mi">Sobre mí</a>
+        <a class="pill" href="#contacto">Contacto</a>
+        <a class="btn primary" href="cv.pdf" target="_blank" rel="noopener">Descargar CV</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="grid">
+        <div class="card p">
+          <h1>Lic. en Marketing + Web &amp; Datos</h1>
+          <p class="sub">
+            Te ayudo a potenciar tu negocio con estrategia de marketing, publicidad (Meta/Google),
+            contenido orientado a ventas y herramientas digitales: landing pages, calculadoras,
+            formularios y bases de datos.
+          </p>
+
+          <div class="ctas">
+            <a class="btn primary" href="#contacto">Contactar</a>
+            <a class="btn" href="#servicios">Ver servicios</a>
+            <a class="btn" href="cv.pdf" target="_blank" rel="noopener">Ver CV</a>
+          </div>
+
+          <div class="tagrow">
+            <span class="tag">Marketing estratégico</span>
+            <span class="tag">Meta Ads / Google Ads</span>
+            <span class="tag">Landing Pages</span>
+            <span class="tag">Herramientas web</span>
+            <span class="tag">JavaScript · HTML · CSS</span>
+            <span class="tag">SQL / Bases de datos</span>
+            <span class="tag">Java</span>
+          </div>
+
+          <div class="mini">Disponible para empleo y proyectos</div>
+        </div>
+
+        <div class="card photo">
+          <!-- Si tu foto está en la misma carpeta con este nombre, va a funcionar -->
+          <img class="avatar" src="foto_headshot1.png" alt="Thomas Agustin Urrutia" />
+        </div>
+      </div>
+    </header>
+
+    <section id="servicios">
+      <h2 class="sec-title">Servicios (lo que te puedo resolver)</h2>
+
+      <div class="twocol">
+        <div class="card p">
+          <div class="k">Marketing (Licenciado)</div>
+          <ul class="list">
+            <li>Estrategia comercial y de marketing (objetivos, posicionamiento, propuesta de valor).</li>
+            <li>Investigación, segmentación y buyer persona.</li>
+            <li>Plan de contenido: ideas, copies, guiones y calendario.</li>
+            <li>Branding básico (mensaje, tono, identidad simple para vender mejor).</li>
+            <li>Consultoría por servicio o producto (emprendimientos y empresas).</li>
+          </ul>
+        </div>
+
+        <div class="card p">
+          <div class="k">Publicidad y performance</div>
+          <ul class="list">
+            <li>Configuración de Meta Ads (Business Manager, píxel, eventos, campañas).</li>
+            <li>Configuración de Google Ads (búsqueda, display, conversiones).</li>
+            <li>Optimización: presupuesto, audiencias, creatividades, A/B testing.</li>
+            <li>Reportes y métricas (KPIs, resultados por campaña).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div style="height:16px"></div>
+
+      <div class="twocol">
+        <div class="card p">
+          <div class="k">Web / Landing / Tienda</div>
+          <ul class="list">
+            <li>Landing pages (claras, orientadas a conversión).</li>
+            <li>Web simple: secciones + contacto + WhatsApp.</li>
+            <li>Catálogo / tienda simple (según necesidad).</li>
+            <li>Optimización responsive + SEO básico.</li>
+          </ul>
+
+          <div class="timebox">
+            <div class="label"><span class="spark"></span>Plazos típicos (según alcance)</div>
+            <div>• Landing 1 página: <span class="k">2–4 días</span></div>
+            <div>• Web simple: <span class="k">5–10 días</span></div>
+            <div>• Catálogo / tienda simple: <span class="k">1–2 semanas</span></div>
+            <div style="margin-top:8px; font-size:12px; opacity:.9">Los plazos se ajustan según alcance y feedback.</div>
+          </div>
+        </div>
+
+        <div class="card p">
+          <div class="k">Herramientas web + Datos</div>
+          <ul class="list">
+            <li>Calculadoras / cotizadores / simuladores.</li>
+            <li>Formularios inteligentes (leads, presupuestos, encuestas).</li>
+            <li>SQL / reportes básicos.</li>
+            <li>Integraciones simples (forms → mail / Sheets).</li>
+          </ul>
+
+          <div class="timebox">
+            <div class="label"><span class="spark"></span>Plazos típicos (según complejidad)</div>
+            <div>• Calculadora simple: <span class="k">3–7 días</span></div>
+            <div>• Herramienta tipo MVP: <span class="k">1–3 semanas</span></div>
+            <div>• Integraciones simples: <span class="k">1–2 días</span></div>
+            <div>• Base SQL + reportes básicos: <span class="k">3–7 días</span></div>
+            <div style="margin-top:8px; font-size:12px; opacity:.9">Los plazos se ajustan según alcance y feedback.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="lo-que-hago">
+      <h2 class="sec-title">Qué puedo hacer por tu negocio (en simple)</h2>
+
+      <div class="rows">
+        <div class="card p item">
+          <h3>1) Ordenar tu estrategia</h3>
+          <p>Definimos objetivo, mensaje, oferta y a quién le vendés. Lo bajamos a un plan accionable.</p>
+          <p class="muted"><span class="k">Salida:</span> roadmap + prioridades.</p>
+        </div>
+
+        <div class="card p item">
+          <h3>2) Conseguir clientes</h3>
+          <p>Configuramos campañas en Meta/Google con medición básica y mejoras por datos.</p>
+          <p class="muted"><span class="k">Salida:</span> campañas + reportes.</p>
+        </div>
+
+        <div class="card p item">
+          <h3>3) Digitalizar procesos</h3>
+          <p>Creo herramientas web: calculadoras, formularios y páginas que convierten.</p>
+          <p class="muted"><span class="k">Salida:</span> herramienta lista para usar.</p>
+        </div>
+      </div>
+
+      <div style="height:16px"></div>
+
+      <div class="note">
+        <span class="k">Proyectos:</span> los comparto por privado (según el puesto o el tipo de servicio que necesites).
+      </div>
+    </section>
+
+    <section id="sobre-mi">
+      <h2 class="sec-title">Sobre mí</h2>
+      <div class="card p">
+        <p class="muted" style="margin:0; line-height:1.8">
+          Soy <span class="k">Thomas Agustin Urrutia</span>, Lic. en Marketing.
+          Combino estrategia con ejecución: ads, contenido, landing pages y herramientas web.
+          <br><br>
+          <span class="k">Skills:</span> Marketing · Meta/Google Ads · KPIs ·
+          JavaScript · HTML · CSS · SQL · Java · Git/GitHub.
+        </p>
+      </div>
+    </section>
+
+    <section id="contacto">
+      <h2 class="sec-title">Contacto</h2>
+      <div class="card p">
+        <p class="muted" style="margin:0 0 14px; line-height:1.7">
+          Elegí el canal que prefieras y te respondo a la brevedad.
+        </p>
+
+        <div class="ctas">
+          <a class="btn primary" href="https://wa.me/542994766680" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn" href="mailto:thomaurrutia96@gmail.com">Enviar mail</a>
+          <a class="btn" href="https://www.linkedin.com/in/thomasagustinurrutia" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="cv.pdf" target="_blank" rel="noopener">Descargar CV</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      © <span id="y"></span> Thomas Agustin Urrutia — Lic. en Marketing + Web & Datos
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
